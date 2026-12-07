@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f4f2ff">
+  <title>ChatReverse Privacy Policy</title>
+  <meta name="description" content="Privacy policy for ChatReverse Main and ChatReverse Lite Android applications.">
+  <style>
+    :root {
+      --bg: #f5f6fb;
+      --surface: #ffffff;
+      --ink: #20243a;
+      --muted: #687087;
+      --accent: #7868d9;
+      --accent-soft: #efedff;
+      --line: #e6e8f0;
+      --shadow: 0 18px 55px rgba(35, 39, 75, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 36px 18px;
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(153, 139, 238, .14), transparent 34rem),
+        var(--bg);
+      color: var(--ink);
+      font: 16px/1.72 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .page { width: min(860px, 100%); margin: 0 auto; }
+    header {
+      padding: 42px clamp(24px, 6vw, 58px) 34px;
+      border: 1px solid rgba(120, 104, 217, .16);
+      border-radius: 28px 28px 0 0;
+      background: linear-gradient(135deg, #f0edff, #fff 72%);
+    }
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--accent);
+      font-size: .76rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 3rem);
+      line-height: 1.12;
+      letter-spacing: -.045em;
+    }
+    .subtitle { margin: 14px 0 0; color: var(--muted); font-size: 1.05rem; }
+    .updated { margin-top: 22px; color: var(--muted); font-size: .88rem; }
+    main {
+      padding: 14px clamp(24px, 6vw, 58px) 48px;
+      border: 1px solid var(--line);
+      border-top: 0;
+      border-radius: 0 0 28px 28px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    section { padding: 25px 0; border-bottom: 1px solid var(--line); }
+    section:last-of-type { border-bottom: 0; }
+    h2 { margin: 0 0 10px; font-size: 1.22rem; letter-spacing: -.02em; }
+    p { margin: 8px 0; }
+    ul { margin: 10px 0 0; padding-left: 1.3rem; }
+    li { margin: 6px 0; }
+    a { color: var(--accent); overflow-wrap: anywhere; }
+    .callout {
+      margin: 22px 0 8px;
+      padding: 18px 20px;
+      border: 1px solid #dfdafb;
+      border-radius: 18px;
+      background: var(--accent-soft);
+    }
+    .callout strong { color: #5142ad; }
+    footer { padding: 22px 8px 0; color: var(--muted); text-align: center; font-size: .84rem; }
+    @media (max-width: 520px) {
+      body { padding: 16px 10px; }
+      header { padding-top: 32px; }
+      header, main { border-radius: 22px; }
+      main { border-top: 1px solid var(--line); margin-top: 10px; }
+    }
+    @media print {
+      body { padding: 0; background: #fff; }
+      header, main { box-shadow: none; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <p class="eyebrow">Privacy · Local processing</p>
+      <h1>ChatReverse<br>Privacy Policy</h1>
+      <p class="subtitle">Privacy information for ChatReverse Main and ChatReverse Lite on Android.</p>
+      <p class="updated">Effective date: December 7, 2026</p>
+    </header>
+
+    <main>
+      <section>
+        <h2>1. About this policy</h2>
+        <p>This policy applies to the Android applications ChatReverse Main and ChatReverse Lite (together, “ChatReverse” or “the apps”). ChatReverse helps users import supported chat-export files, reconstruct conversations, search messages and view conversation statistics.</p>
+        <p>The policy describes the behaviour visible in the supplied Main and Lite project source code. It should be updated if a future release adds a network service, analytics, advertising, crash reporting or another data-handling feature.</p>
+      </section>
+
+      <section>
+        <h2>2. No account and no developer-operated collection</h2>
+        <p>The reviewed app projects do not implement account registration, sign-in, a developer-operated backend, cloud synchronisation, advertising or analytics collection. The reviewed Android manifests do not request the Android <code>INTERNET</code> permission.</p>
+        <p>Accordingly, the apps are designed to process imported conversations on the device rather than send them to ChatReverse servers.</p>
+      </section>
+
+      <section>
+        <h2>3. Imported files and conversation content</h2>
+        <p>When you choose a chat-export file, Android's document picker lets you select the file. The app reads the selected file locally and processes its contents on your device.</p>
+        <p>The reviewed code uses the browser's local file-reading capability and supports local parsing of chat text and JSON-style exports. Conversation contents may include names, phone numbers, timestamps, message text and attachment references contained in the export. These details are used to reconstruct and display the conversation and calculate on-device statistics.</p>
+        <p>Only import files that you own or are authorised to access. Be careful when showing screenshots or sharing files that contain other people's private messages.</p>
+      </section>
+
+      <section>
+        <h2>4. Information stored on your device</h2>
+        <p>The reviewed source code uses browser storage within the app's WebView:</p>
+        <ul>
+          <li><strong>IndexedDB:</strong> an imported chat archive is saved locally under the database name <code>ChatFlowDB</code> and object store <code>archive</code>, so the app can restore the conversation on the device.</li>
+          <li><strong>Local storage:</strong> app preferences and appearance settings are saved locally in WebView local storage.</li>
+          <li><strong>Session storage:</strong> a short-lived session flag is used for an in-app status message after a conversation is deleted.</li>
+          <li><strong>In-memory processing:</strong> parsed messages and calculated statistics are also held in memory while the app is running.</li>
+        </ul>
+        <p>This information is stored by the app on your device; it is not an account or cloud profile.</p>
+      </section>
+
+      <section>
+        <h2>5. Network access and third parties</h2>
+        <p>The reviewed Android manifests do not declare the <code>INTERNET</code> permission. The WebView is also configured to block network loads and to reject non-packaged web requests. The reviewed app dependencies include AndroidX Core KTX; the supplied app assets include local fonts and local interface resources.</p>
+        <p>No third-party advertising, analytics or cloud-processing SDK was identified in the reviewed app source. Android itself, the device manufacturer, the Android System WebView provider and the document-picker interface are platform components outside the app developer's control.</p>
+      </section>
+
+      <section>
+        <h2>6. Permissions and file access</h2>
+        <p>The reviewed manifest does not request broad storage or internet permissions. Users select files through Android's system document picker. The app reads the file selected for import; it does not need general access to all files on the device.</p>
+      </section>
+
+      <section>
+        <h2>7. Deleting your information</h2>
+        <p>The app includes an in-app option to delete the saved conversation archive from its local IndexedDB store. App preferences may remain until changed or cleared.</p>
+        <p>You can also use Android Settings to clear the app's storage or uninstall the app. Clearing storage or uninstalling may remove locally stored conversations and preferences. Android device backups or file copies that you create independently are governed by your device and backup settings.</p>
+      </section>
+
+      <section>
+        <h2>8. Security and your responsibility</h2>
+        <p>Local processing reduces the need to transmit private conversations, but no software or device can be guaranteed completely secure. Protect your phone with a screen lock, keep Android and Android System WebView updated, and avoid importing files from untrusted sources.</p>
+      </section>
+
+      <section>
+        <h2>9. Children's privacy</h2>
+        <p>The apps do not intentionally collect personal information from children. They are general-purpose tools for viewing chat exports. A parent or guardian should supervise a child's use where appropriate.</p>
+      </section>
+
+      <section>
+        <h2>10. Changes to this policy</h2>
+        <p>This policy may be revised when app functionality or data practices change. The effective date at the top will be updated when a new version is published. Please review the policy periodically.</p>
+      </section>
+
+      <section>
+        <h2>11. Contact</h2>
+        <p>For questions about this policy or the apps, contact the developer:</p>
+        <p><strong>Developer:</strong> ChatReverse developer</p>
+  <p>
+  <strong>Email:</strong>
+  <a href="mailto:zobayerhasan3201@yahoo.com">zobayerhasan3201@yahoo.com</a>
+</p>
+      </section>
+
+      <div class="callout">
+        <strong>In short:</strong> The reviewed ChatReverse Main and Lite source projects are designed for on-device chat import, reconstruction, search and statistics. They do not contain a developer-operated account or cloud-upload workflow, and the Android manifests do not request internet access.
+      </div>
+    </main>
+
+    <footer>ChatReverse · Privacy-first, on-device conversation tools</footer>
+  </div>
+</body>
+</html>
